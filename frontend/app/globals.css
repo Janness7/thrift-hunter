@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --primary: #1A3D2E;
+  --primary-hover: #2D6A4F;
+  --accent: #CAFF00;
+  --accent-fg: #0A1F0F;
+  --text-primary: #111111;
+  --text-secondary: #5C6370;
+  --text-muted: #9CA3AF;
+  --border: #E5E7EB;
+  --danger: #E63946;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #FAFAF8;
+}
+
+body {
+  background-color: #FAFAF8;
+  color: #111111;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Noise overlay — fixed, pointer-events-none, never on scroll containers */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+@layer utilities {
+  .shimmer {
+    background: linear-gradient(90deg, #f0f0ee 25%, #e8e8e4 50%, #f0f0ee 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
